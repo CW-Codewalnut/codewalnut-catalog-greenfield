@@ -24,10 +24,8 @@ public class SecurityConfig {
         return http.csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll().requestMatchers("/actuator/health").permitAll()
-
-                // TODO configure method-specific and role-specific access.
-                .requestMatchers("/api/products/**").denyAll()
-
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/products/search").hasAnyRole("VIEWER", "ADMIN")
+                .requestMatchers(org.springframework.http.HttpMethod.PATCH, "/api/products/*/visibility").hasRole("ADMIN")
                 .anyRequest().denyAll())
             .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter)))
             .build();

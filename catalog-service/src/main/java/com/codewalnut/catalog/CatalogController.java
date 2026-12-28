@@ -14,11 +14,12 @@ public class CatalogController {
                                  @RequestParam(defaultValue="20") int size) {
         return service.search(q,category,page,size);
     }
-    public record VisibilityRequest(Boolean active) {}
     @PatchMapping("/{id}/visibility")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void visibility(@PathVariable String id, @RequestBody VisibilityRequest body) {
-        if(body.active()==null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"active is required");
+        if (body == null || body.active() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "active is required");
+        }
         service.setVisibility(id,body.active());
     }
 }

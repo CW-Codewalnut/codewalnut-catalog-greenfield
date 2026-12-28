@@ -94,13 +94,15 @@ cd ..
 python3 scripts/benchmark.py --runs 60 --warmup 5
 ```
 Run Playwright with the stack up; document any extra test prerequisites (e.g., Docker-backed integration tests).
+Backend HTTP/security and MongoDB integration tests use Testcontainers with MongoDB 7.0. Docker must be
+available to run them; they are skipped when Testcontainers cannot detect a Docker environment.
 Starter tests only check a DTO and the app shell; **a green starter suite does not mean the specification passes**.
 Submit the solution branch or fork as instructed by the recruiter (PR preferred), plus:
 - Updated README with exact run/test commands and any setup changes.
 - [Design decisions](docs/DECISIONS.md), including trade-offs, known limitations and architecture.
 - [Agentic work log](docs/AGENTIC_WORK_LOG.md) with at least three substantive, verified examples.
 - [Performance evidence](docs/PERFORMANCE.md), including real results or an honest explanation if blocked.
-- Acceptance coverage map: requirement → test or evidence.
+- [Acceptance coverage map](docs/ACCEPTANCE.md): requirement → test or evidence.
 - Clean Git status, no build outputs, secrets or private AI conversation transcripts.
 
 Stop at the timebox. Clearly mark completed, partial and outstanding items; honesty and prioritization matter. Optional extras do not compensate for core correctness. Be prepared for a live code walkthrough and a small follow-up change.
